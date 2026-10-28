@@ -198,6 +198,31 @@ The repository-local `.opencode/` overlay provides:
 The addon installer maps these assets into global OpenCode directories without
 overwriting unrelated configuration. Restart OpenCode after installation.
 
+### Routing by need
+
+`documenter` handles routine planning and rendering directly when the request,
+evidence, template and spec are sufficiently defined. There is no mandatory
+`artifact-planner` → `artifact-renderer` chain, nor an automatic dispatch based on
+page count, “brief” or multiple output formats. Ask for material missing input.
+
+Keep `artifact-planner` for optional complex editorial design, coordinated
+deliverables, useful separate planning context or explicit planning requests.
+Keep `artifact-renderer` for optional isolated rendering, batches, focused
+iteration or explicit render-only requests from a validated spec. Handoffs carry
+a bounded brief, evidence/spec/asset paths, outputs, constraints and checks; specialists
+cannot delegate or change meaning. Independent `visual-qa` review of every
+page/slide is still required, including direct renders: the renderer cannot
+approve its own output and deterministic checks cannot replace visual approval.
+Apply at most three QA/fix cycles and report unresolved findings.
+
+The seven Artifact Studio/canvas commands retain their `documenter` entry point;
+preview/check do not generate or rerender without a request. Legacy QMD/Quarto
+publication (including ODT) and attachment reading remain separate workflows,
+not redirects into the Bash-denied primary. Technical roles do not gain Task
+access to document agents: switch to an authorized mode/command or report the
+boundary. See the shared `artifact-generation/references/workflow.md` for stages;
+this routing changes neither tools, permissions, models nor subagent names.
+
 ## Visual and structural QA
 
 PDF previews use `pdftoppm`. PPTX/DOCX are converted by isolated LibreOffice

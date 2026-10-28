@@ -1,5 +1,5 @@
 ---
-description: Plans Artifact Studio deliverables by turning requests into purpose, audience, format, storyline and a preliminary DocumentSpec; never renders.
+description: Optional Artifact Studio planning for complex editorial design, coordinated deliverables, useful separate planning context or explicit planning requests; returns a preliminary DocumentSpec, never renders.
 mode: subagent
 permission:
   read: allow

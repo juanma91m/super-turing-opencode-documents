@@ -1,5 +1,5 @@
 ---
-description: Renders validated DocumentSpec files through Artifact Studio without changing content meaning.
+description: Optional Artifact Studio rendering from validated specs when isolation, a batch, focused iteration or an explicit render-only request warrants separate context; never changes content meaning or grants visual approval.
 mode: subagent
 tools:
   artifact-render: true
