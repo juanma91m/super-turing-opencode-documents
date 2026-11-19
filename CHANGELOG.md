@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0
+
+- Agrega lectura documental desde planner con el helper aprobado `document-review`
+  y la skill `lectura-documental`, sin habilitar shell general ni publicación.
+- Extrae texto paginado y previews de ODT/DOC/DOCX/RTF/PDF y otros formatos Office;
+  admite texto UTF-8 e imágenes, sin modificar originales ni hacer OCR automático.
+- Restringe rutas al proyecto y derivados a `tmp/document-review/`, con límites
+  de tamaño/páginas, perfil LibreOffice temporal y tests de seguridad/integración.
+
 ## 1.1.2
 
 - Habilita en `documenter` la creación de páginas Confluence bajo un padre

@@ -1,11 +1,60 @@
 # super-turing-opencode-documents
 
+## V2 vigente — 2026-11-19
+
+Lectura documental, siete roles, ocho tools, canvas y programas legacy completos
+integrados en el harness gestionado 2.2.7 instalado/auditado. Los prototipos estáticos
+no son el default ni limitan fuentes propias. Actualizar no publica Confluence,
+Gamma ni documentos reales; mantiene las confirmaciones y el QA independiente.
+Los instaladores shell siguientes son V1. Para V2 usar la coordinación de Core;
+Artifact Studio se instala desde su lockfile en la nueva generación de fuentes.
+Las secciones de piloto de abajo conservan evidencia histórica, no el estado actual.
+
 Addon portable para OpenCode que convierte contenido bien redactado en
 documentos presentables y listos para entregar. La generación profesional
 multiformato vive en [Artifact Studio](./artifact-studio/README.md).
 
+## Piloto OpenCode V2 oficial
+
+El primer incremento V2 cubre **lectura de adjuntos desde planner**: helper y
+registro canónicos, skill y fixtures públicas. Está aplicado al workshop y el
+operador confirmó lectura real de texto y las dos páginas renderizadas. No instala conversores
+ni activa publicación, diagramas/canvas o escritura remota. Ver
+[v2/reader/README.md](v2/reader/README.md) para evidencia, límites y procedimiento.
+
+El segundo incremento incorpora **Documenter local completo de Artifact Studio**:
+siete agentes, ocho tools, PDF/PPTX/DOCX, diagramas semánticos y canvas editable.
+La integración aislada está validada y el operador confirmó en el workshop el flujo
+multiformato con QA independiente, correcciones y subagente nativo en background.
+También confirmó diagramas standalone (receipts/checks y QA de PNG) y canvas hasta
+captura, QA y stop propio. PDF standalone y edición del `.excalidraw` no inspeccionados.
+No activa publicación remota ni el ejecutor legacy
+QMD/ODT. Ver [v2/documenter/README.md](v2/documenter/README.md).
+
+El candidato general recupera `/publicar-documento` y `/crear-diagrama` **como V1**:
+sin agente forzado, con los tres programas originales QMD/D2/Typst y plantillas
+completas. Sólo se adaptan rutas config/HOME/flags existentes de runtime al perfil
+aislado. Documenter conserva edit:allow y shell deny; las tools generales mantienen
+destinos del proyecto/defaults V1. La migración no exige QMD canónico/estático,
+Bubblewrap, nombre nuevo o convertir fuentes a DocumentSpec. Los prototipos
+document-qmd/document-editable quedan sólo opt-in en tests históricos, no en el
+harness default; [v2/compatibility/README.md](v2/compatibility/README.md) y
+[LEGACY-CONTRACT.md](v2/compatibility/LEGACY-CONTRACT.md) son antecedentes descartados
+como política. Prueba local de QMD/estilo propios, PDF/DOCX/ODT y previews, actualización
+de entrega, D2/Typst propios OK; no certifica fidelidad universal o QA independiente.
+
+Confluence conserva las dos tools nativas V1 de crear/actualizar sólo Documenter
+con ask; técnicos readonly. No writer/protocolo prepare/commit nuevo. Metadata real
+estructural/técnica ya capturada/revisada: classic-page requiere draft/full y su
+snapshotToken, guías de formato/espacio según backend. Lecturas auxiliares acotadas
+y permisos/transporte de writer probados en MCP simulado; sin llamada real nueva
+de guía/espacio/página/publicación. No instalado ni aplicado al workshop. Ver
+[v2/confluence/README.md](v2/confluence/README.md).
+
 ## Qué agrega
 
+- lectura de adjuntos desde `planner` mediante `document-review` y la skill
+  `lectura-documental`, sin shell general ni edición del documento original;
 - skill global `publicacion-documental`;
 - comando `/publicar-documento`;
 - plantillas `trabajo-practico` e `informe-profesional`;
@@ -87,6 +136,35 @@ Incluye links administrados para Quarto, D2 y Excalidraw Canvas. No requiere
 `sudo` y no reemplaza instalaciones globales de esas herramientas.
 
 ## Uso
+
+### Leer adjuntos desde planner
+
+```bash
+python3 ~/.config/opencode/scripts/planner_shell.py helper document-review \
+  --source "tmp/TICKET/adjuntos/documento.odt" --render
+```
+
+El helper devuelve rutas de texto paginado, PDF derivado e imágenes PNG. El agente
+debe abrirlas con Read: la conversión por sí sola no implica revisión. Soporta
+ODT/DOC/DOCX/RTF/PDF, presentaciones y planillas habituales, texto UTF-8 e imágenes.
+Usa Python 3 estándar, LibreOffice y Poppler (`pdfinfo`, `pdftotext`, `pdftoppm`);
+no instala dependencias del sistema ni hace OCR automáticamente.
+
+Solo admite archivos del proyecto activo y escribe derivados bajo
+`tmp/document-review/`, sin mutar el original ni habilitar escrituras de aplicación.
+La declaración `planner-helpers/documents.json` se instala/desinstala con el addon;
+no requiere ampliar permisos Bash ni habilitar tools de publicación para planner.
+El perfil temporal deshabilita macros no confiables y actualización de enlaces
+Writer/Calc, pero no es un sandbox OS/red ni garantiza ausencia de tráfico de red;
+mantener los conversores actualizados y usar aislamiento aprobado para archivos hostiles.
+Límites: 50 MiB de entrada, 200 MiB expandidos para paquetes Office, 1000 páginas,
+20 MiB de texto y 20 páginas renderizadas por llamada. La conversión puede omitir
+comentarios, cambios controlados y contenido oculto; no garantiza fidelidad total.
+Formatos: ODT/DOC/DOCX/RTF, PPT/PPTX/ODP, XLS/XLSX/ODS, PDF,
+TXT/MD/CSV/TSV/JSON/XML/HTML UTF-8 y PNG/JPG/JPEG/WebP/GIF.
+Ver el flujo operativo en [`lectura-documental`](skills/lectura-documental/SKILL.md).
+
+### Publicar documentos
 
 Desde OpenCode:
 

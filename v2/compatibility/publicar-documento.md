@@ -1,0 +1,13 @@
+---
+description: Publica localmente desde DocumentSpec con PDF, editable solicitado y QA; no ejecuta QMD legacy ni publica remoto.
+agent: documenter
+---
+Prepará la entrega solicitada en $ARGUMENTS. Confirmá sólo datos críticos faltantes, contexto/identidad, audiencia, formatos y fuentes reales. Usá artifact-generation y el contrato nativo DocumentSpec validado; plantillas completas y activos aprobados, sin inventar hechos ni datos de portada. Si no se especifica formato, PDF más DOCX. Fuentes bajo artifact-studio/, finales artifact-studio/artifacts/output/ y previews artifact-studio/artifacts/previews/.
+
+Renderizá PDF/DOCX por artifact-render, validá estructura y generá previews. Si se pide ODT, generá primero DOCX del mismo spec y usá document-editable con source DOCX, spec JSON y name nuevo; la tool pide permiso, convierte localmente y genera todas las páginas del ODT. PDF canónico no es el PDF de QA del ODT. No editar ODT como fuente maestra: corregir spec, regenerar y elegir un nombre nuevo; no borrar/reemplazar una entrega previa automáticamente. El vínculo por hashes DOCX/spec no prueba equivalencia semántica: verificar que se correspondan.
+
+Solicitá a visual-qa inspección independiente de cada página de PDF y cada editable solicitado. Corregí defectos materiales y repetí como máximo tres ciclos. Ni render, receipt ni conversion.json aprueban QA. Entregá fuentes, artefactos, validaciones y límites; no declarar listo si falta QA.
+
+Excepción local aprobada para preservar QMD existente: como Documenter podés usar document-qmd con source, template trabajo-practico|informe-profesional, nombre nuevo, editable none|docx|odt|both y lista explícita de assets relativos. Copiá/conservá plantilla completa y style.typ canónico; el encabezado de formato debe coincidir con ese perfil (sólo título/subtítulo/autor/fecha editables). Fuente/estilo/assets se preservan byte a byte, no se convierten a DocumentSpec. PDF y editables se generan directamente desde QMD con filtro/reference fijos, sin ejecutar código/hooks/filtros del documento. Permiso por publicación y aislamiento FS/red son obligatorios; si falla, no recurras al wrapper V1 ni a shell. Revisá cada preview PDF/DOCX/ODT mediante visual-qa independiente. No asumas equivalencia de QMD activo, plantilla arbitraria o perfil D2/Typst libre: siguen fuera del contrato y deben reportarse sin descartar/modificar contenido.
+
+No shell, Confluence escritor, Gamma ni servicio externo. Cargar una skill legacy no autoriza sus wrappers V1 en V2. No pasar QMD por document-editable ni cambiar de fuente maestra por resolver un error.

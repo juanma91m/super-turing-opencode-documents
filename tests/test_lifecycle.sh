@@ -18,6 +18,9 @@ bash "$REPO_DIR/scripts/install.sh" \
   --no-validate
 
 [[ -f "$TARGET_DIR/skills/publicacion-documental/SKILL.md" ]]
+[[ -f "$TARGET_DIR/skills/lectura-documental/SKILL.md" ]]
+[[ -f "$TARGET_DIR/scripts/review_document.py" ]]
+[[ -f "$TARGET_DIR/planner-helpers/documents.json" ]]
 [[ -f "$TARGET_DIR/skills/form-design/SKILL.md" ]]
 [[ -f "$TARGET_DIR/commands/publicar-documento.md" ]]
 [[ -f "$TARGET_DIR/agents/documenter.md" ]]
@@ -58,6 +61,9 @@ bash "$REPO_DIR/scripts/uninstall.sh" \
   --runtime-dir "$RUNTIME_DIR"
 
 [[ ! -e "$TARGET_DIR/skills/publicacion-documental/SKILL.md" ]]
+[[ ! -e "$TARGET_DIR/skills/lectura-documental/SKILL.md" ]]
+[[ ! -e "$TARGET_DIR/scripts/review_document.py" ]]
+[[ ! -e "$TARGET_DIR/planner-helpers/documents.json" ]]
 [[ ! -e "$TARGET_DIR/skills/form-design/SKILL.md" ]]
 [[ ! -e "$TARGET_DIR/commands/publicar-documento.md" ]]
 [[ ! -e "$TARGET_DIR/agents/documenter.md" ]]

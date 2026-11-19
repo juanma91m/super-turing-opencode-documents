@@ -1,0 +1,7 @@
+{
+  "name": "opencode-documents-schema-adapter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pinned legacy public tool schema reader only; never a V2 plugin executor",
+  "dependencies": { "@opencode-ai/plugin": "1.17.20" }
+}

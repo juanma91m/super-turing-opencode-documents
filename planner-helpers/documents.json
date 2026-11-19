@@ -1,0 +1,14 @@
+{
+  "document-review": {
+    "path": "scripts/review_document.py",
+    "interpreter": "python3",
+    "metadata_scope": "tmp",
+    "options": {
+      "--source": "relative",
+      "--render": "flag",
+      "--first-page": "int",
+      "--last-page": "int"
+    },
+    "required": ["--source"]
+  }
+}

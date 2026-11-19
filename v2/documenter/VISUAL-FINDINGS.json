@@ -1,0 +1,26 @@
+[
+  {
+    "severity": "MAJOR",
+    "location": "Muestra inicial, PPTX slide 3 (resuelto sólo para la fixture separando secciones)",
+    "problem": "Chart y diagrama en una sección llevaron el diagrama fuera de la slide aunque el check estructural pasó.",
+    "recommendedFix": "Separar contenido visual en secciones/slides y volver a revisar todas las previews. No asumir que el renderer previene overflow general; conservar QA independiente."
+  },
+  {
+    "severity": "MAJOR",
+    "location": "Muestra final, PPTX slide 3 comparada con PDF/DOCX página 4",
+    "problem": "El gráfico PPTX conserva A=2 y B=4 pero no muestra la unidad del eje incluida en el spec y visible en PDF/DOCX; la paridad semántica de unidades no está aprobada.",
+    "recommendedFix": "Incluir la unidad explícitamente en el contenido visible del spec o corregir el renderer mediante un cambio funcional separado y autorizado; rerender y revisar."
+  },
+  {
+    "severity": "MINOR",
+    "location": "Muestra final, PDF página 2 frente a DOCX página 2",
+    "problem": "La numeración del índice PDF empieza en 2, mientras DOCX empieza en 1 y no muestra las mismas referencias de página.",
+    "recommendedFix": "Revisar la convención de índice de cada renderer antes de entregar un documento profesional; no prometer equivalencia editorial por conversión correcta."
+  },
+  {
+    "severity": "MINOR",
+    "location": "Muestra final, PDF/DOCX página 5 y PPTX slide 4",
+    "problem": "El diagrama conserva amplios márgenes internos y una tipografía distinta en el preview PPTX, con caption alejado en el reporte.",
+    "recommendedFix": "Ajustar la selección/presentación del asset o el template en un workflow editorial, preservando fuente y editabilidad; no cambiar coordenadas del spec semántico."
+  }
+]
