@@ -71,12 +71,8 @@ Las plantillas privadas necesitan acceso aprobado separado; no se copian al addo
 
 ## Arquitectura y permisos
 
-Las tres fixtures de proyecto ahora son `workingInputs`: se crean sólo si faltan,
-no se sobrescriben ni se fijan como assets confiables. La base aporta el mecanismo
-genérico, Documents declara los inputs y la baseline legacy. El fix B00 está
-validado y aplicado: el operador ejecutó repair-inputs y chat, con 0 inputs
-reemplazados, permisos/tools sin cambios y apertura normal confirmada. Ver
-`opencode-stack/migrations/v2/B00-REAPERTURA.md`. No repetir repair/apply ni render/QA.
+Los `workingInputs` se crean sólo si faltan; no se sobrescriben
+ni se fijan como assets confiables.
 Se conservan los demás pins, roles y reglas de seguridad; no se acepta drift de
 config/scripts como una nueva baseline ni se analiza el documento como código.
 
@@ -136,11 +132,9 @@ node --test v2/documenter/test/*.test.mjs
 
 Desde opencode-stack:
 
-```bash
-KNOWLEDGE_API_NATIVE=1 node --test migrations/v2/test/*.test.mjs
-node migrations/v2/smoke-documenter.mjs --keep-artifacts
-node migrations/v2/documents.mjs plan
-```
+
+Usá la entrada gestionada con el addon configurado; ver [Core](https://github.com/juanma91m/super-turing-opencode/blob/main/v2/install/README.md).
+
 
 Seis contratos del runtime y 86 tests de migración pasaron. La integración nativa
 pasó **48 casos**: renderers/conversores/browser/canvas reales, modelo y backends
@@ -169,10 +163,9 @@ multiformato ni QA independiente real** por ese smoke o por esta inspección.
 Si quedó abierto el browser visible previo, cerrarlo desde su chat autorizado.
 Cerrar el cliente workshop V2; no V1 ni procesos ajenos. Luego:
 
-```bash
-node "$HOME/.local/src/opencode-stack/migrations/v2/documents.mjs" apply --client-closed
-node "$HOME/.local/src/opencode-stack/migrations/v2/documents.mjs" chat
-```
+
+Usá la entrada gestionada con el addon configurado; ver [Core](https://github.com/juanma91m/super-turing-opencode/blob/main/v2/install/README.md).
+
 
 No ejecutar el segundo si el primero falla: compartir sólo el error, sin auth/logs.
 El apply valida baseline, crea backups `.pre-documenter.bak` y marker

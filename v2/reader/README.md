@@ -9,13 +9,8 @@ con marcadores de ambas páginas citados correctamente. **Lectura básica real
 aprobada en ese alcance**, sin publicar, indexar o guardar resultados en memoria/
 corpus. No se instaló nada en V1 ni se modificó el lector canónico.
 
-El operador también detectó Plan/Build visibles, una regresión de composición
-anterior, no una necesidad del lector. La base preparó un fix de presentación
-con hidden nativo, sin deshabilitar sus rutas o cambiar permisos. Ver
-opencode-stack/migrations/v2/AGENT-VISIBILITY.md; el operador ya aplicó el ajuste y
-el plan posterior confirmó la preferencia. No repetir la lectura documental ya
-probada para ese ajuste. Documenter local está preparado por separado en
-../documenter/README.md; no es parte de este incremento reader-only.
+Plan/Build se ocultan en la base sin cambiar permisos. Documenter
+se documenta en [su owner](../documenter/README.md).
 
 El helper, declaración y skill actuales coinciden con sus versiones instaladas.
 LibreOffice y Poppler ya están presentes. Se copia el helper canónico sin cambios
@@ -83,12 +78,9 @@ No es la suite completa de Artifact Studio o de publicación, fuera de este alca
 
 Desde opencode-stack:
 
-```bash
-KNOWLEDGE_API_NATIVE=1 node --test migrations/v2/test/*.test.mjs
-node migrations/v2/smoke-documents-read.mjs
-node migrations/v2/smoke-documents-read.mjs --keep-previews
-node migrations/v2/documents-read.mjs plan
-```
+
+Usá la entrada gestionada con el addon configurado; ver [Core](https://github.com/juanma91m/super-turing-opencode/blob/main/v2/install/README.md).
+
 
 - **79 tests de migración** pasaron; upgrade/reapertura, app/CLI/roles y MCP previos
   preservados, rechazo de drift antes de crear assets/fixtures y validación por hashes.
@@ -119,10 +111,9 @@ perfil y artefactos de prueba; nunca retiene documentos del usuario.
 Si quedó abierta la ventana visible de prueba, cerrarla primero desde su chat de
 Playwright según lo acordado. Después cerrar el cliente workshop V2, no V1:
 
-```bash
-node "$HOME/.local/src/opencode-stack/migrations/v2/documents-read.mjs" apply --client-closed
-node "$HOME/.local/src/opencode-stack/migrations/v2/documents-read.mjs" chat
-```
+
+Usá la entrada gestionada con el addon configurado; ver [Core](https://github.com/juanma91m/super-turing-opencode/blob/main/v2/install/README.md).
+
 
 Si apply falla, detenerse y compartir sólo el error. No ejecutar el instalador V1,
 repetir OAuth, instalar conversores ni reindexar como remedio.

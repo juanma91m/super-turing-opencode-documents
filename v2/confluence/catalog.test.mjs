@@ -9,7 +9,7 @@ import { analyzeContract, fullReadInput, readCapture } from './wire-contract.mjs
 import { createHash } from 'node:crypto';
 import { captureCatalog, probeConsent } from './catalog.mjs';
 import { officialRuntime } from '../../../opencode-stack/v2/general/lifecycle.mjs';
-import { prepare, layout } from '../../../opencode-stack/migrations/v2/staging.mjs';
+import { prepare, layout } from '../../../opencode-stack/v2/runtime/staging.mjs';
 import { prepareGeneral, generalEnvironment } from '../../../opencode-stack/v2/general/profile.mjs';
 import { startOwnedServer } from '../../../opencode-stack/v2/general/owned-server.mjs';
 import { existingV2Storage } from '../../../opencode-stack/v2/general/storage.mjs';
