@@ -1,0 +1,11 @@
+{
+  "name": "super-turing-documents-mcp",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "ajv": "8.20.0"
+  },
+  "engines": { "node": ">=22" }
+}

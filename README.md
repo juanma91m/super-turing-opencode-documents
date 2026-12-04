@@ -14,6 +14,10 @@ Addon portable para OpenCode que convierte contenido bien redactado en
 documentos presentables y listos para entregar. La generación profesional
 multiformato vive en [Artifact Studio](./artifact-studio/README.md).
 
+Para clientes locales que no usan el host OpenCode, hay un
+[piloto MCP de Documenter](./v2/documenter/mcp/README.md) que consume el mismo
+runtime publicado. No cambia el flujo nativo ni se instala por defecto.
+
 ## Piloto OpenCode V2 oficial
 
 El primer incremento V2 cubre **lectura de adjuntos desde planner**: helper y
