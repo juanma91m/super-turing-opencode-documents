@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "documents": {
+      "command": "/path/to/node",
+      "args": ["/path/to/documents/v2/documenter/mcp/server.mjs", "author", "/physical/pilot/workspace"]
+    }
+  }
+}
