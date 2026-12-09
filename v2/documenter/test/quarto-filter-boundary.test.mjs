@@ -1,4 +1,4 @@
-// Negative control for the public Quarto pin. The fixture is plain text and the
+// Negative control for the Quarto pin used by the original publisher. The fixture is plain text and the
 // explicitly selected test filter only raises a fixed error: no source commands,
 // shell, PDF compilation, user config/profile or real document is executed.
 import assert from 'node:assert/strict';

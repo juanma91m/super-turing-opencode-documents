@@ -10,8 +10,6 @@ export default Plugin.define({ id: 'opencode-documents.native', async setup(ctx)
   if (!['documenter-only', 'composed'].includes(mode)) throw new Error('Unreviewed document delegation mode');
   const stateDir = options.projectScopedState ? path.join(options.stateDir, createHash('sha256').update(ctx.location.directory).digest('hex').slice(0, 24)) : options.stateDir;
   const runtime = createRuntime(options.binding, ctx.location.directory, stateDir, { workshop: mode === 'documenter-only' });
-  if (options.compatibility) { const { registerEditable } = await import('../../../compatibility/native.mjs'); await registerEditable(ctx, runtime); }
-  if (options.qmd) { const { registerQmd } = await import('../../../compatibility/qmd-native.mjs'); await registerQmd(ctx); }
   if (options.confluenceReferences) {
     const { registerConfluenceReferences } = await import('../../../confluence/references.mjs');
     await registerConfluenceReferences(ctx);

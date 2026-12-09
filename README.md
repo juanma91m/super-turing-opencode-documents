@@ -4,7 +4,7 @@
 
 Lectura documental, siete roles, ocho tools, canvas y programas legacy completos
 integrados en el harness gestionado 2.2.7 instalado/auditado. Los prototipos estáticos
-no son el default ni limitan fuentes propias. Actualizar no publica Confluence,
+se retiraron del código actual y no limitan fuentes propias. Actualizar no publica Confluence,
 Gamma ni documentos reales; mantiene las confirmaciones y el QA independiente.
 Los instaladores shell siguientes son V1. Para V2 usar la coordinación de Core;
 Artifact Studio se instala desde su lockfile en la nueva generación de fuentes.
@@ -40,11 +40,9 @@ sin agente forzado, con los tres programas originales QMD/D2/Typst y plantillas
 completas. Sólo se adaptan rutas config/HOME/flags existentes de runtime al perfil
 aislado. Documenter conserva edit:allow y shell deny; las tools generales mantienen
 destinos del proyecto/defaults V1. La migración no exige QMD canónico/estático,
-Bubblewrap, nombre nuevo o convertir fuentes a DocumentSpec. Los prototipos
-document-qmd/document-editable quedan sólo opt-in en tests históricos, no en el
-harness default; [v2/compatibility/README.md](v2/compatibility/README.md) y
-[LEGACY-CONTRACT.md](v2/compatibility/LEGACY-CONTRACT.md) son antecedentes descartados
-como política. Prueba local de QMD/estilo propios, PDF/DOCX/ODT y previews, actualización
+Bubblewrap, nombre nuevo o convertir fuentes a DocumentSpec. El experimento
+`document-qmd`/`document-editable` quedó en el historial Git; no es un camino
+alternativo de publicación. Prueba local de QMD/estilo propios, PDF/DOCX/ODT y previews, actualización
 de entrega, D2/Typst propios OK; no certifica fidelidad universal o QA independiente.
 
 Confluence conserva las dos tools nativas V1 de crear/actualizar sólo Documenter

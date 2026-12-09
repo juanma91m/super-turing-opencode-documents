@@ -12,7 +12,8 @@ publicar-documento/crear-diagrama vuelven a los comandos V1 sin agent forzado:
 scripts originales publish_document.py/render_diagram.py/render_infographic.py y
 plantillas completas. Sólo se adaptan ruta config y flags de runtime/HOME original,
 necesarios para el HOME separado de V2. No se reescriben fuentes, estilos o helpers.
-Los prototipos document-qmd/document-editable no están compuestos por defecto.
+Los prototipos `document-qmd` y `document-editable` se retiraron; el flujo CLI
+original y sus pruebas de paridad se conservan.
 
 Confluence conserva sus dos tools nativas originales sólo Doc con ask; técnicos
 readonly. No se inventa un protocolo prepare/commit o un DTO de respuestas. Sólo
@@ -21,37 +22,12 @@ Native ask/reject/otro actor y payload intacto probados en MCP simulado, no escr
 real. El resto de este documento conserva la historia del piloto y no redefine
 el objetivo de paridad. Fuente de estado actual: ESTADO-CORTE.md en la base.
 
-## Estado y alcance
+## Integración habitual
 
-Para el candidato general existe `v2/general.mjs`: aporte nativo de lector y
-publicación, sin copiar fixtures al proyecto ni asumir un workshop. El plugin usa
-modo `composed`, preservando la delegación de los otros coordinadores; default
-legacy sigue documenter-only. Edit documental permanece bajo artifact-studio,
-shell denegado y caché de canvas por proyecto. Validación de composición/routing,
-no nueva aprobación perceptual. Ver `opencode-stack/v2/general/COMPOSED.md`.
-
-Incremento general posterior: nueve comandos y diez tools, incluidas entradas
-publicar-documento/crear-diagrama, document-editable para ODT derivado de DOCX/spec
-y document-qmd sólo Documenter para QMD estático canónico con permiso/aislamiento
-FS/red obligatorio. Opciones explícitas compatibility/qmd, sin shell/QMD arbitrario
-o remoto; workshop
-conserva las ocho tools/siete comandos siguientes. D03 sigue parcial; detalle en
-[../compatibility/README.md](../compatibility/README.md).
-
-El candidato también recupera lecturas Confluence de Documenter y referencias
-acotadas guía-create/guía-update/espacio explícito por el transporte nativo executeRead,
-con schema/handler restringidos, permiso ask y gate de firma backend. No executor
-genérico, otros actores o writers. Captura de definiciones reales hecha; adapter
-de escritura y lectura/token/confirmación seguros todavía pendientes. Sólo pruebas
-simuladas de estas operaciones; ver [../confluence/README.md](../confluence/README.md).
-
-Adaptador para el host oficial **2.2.7**, sin Background, forks o core patches.
-Validado en perfiles temporales y **probado por el operador en el workshop**:
-generación multiformato, QA independiente real, dos ciclos de corrección del spec,
-continuación del subagente y paso manual a segundo plano con notificación al padre.
-También confirmó diagramas standalone y canvas hasta captura, QA y stop propio,
-con los límites de inspección de formatos detallados al final.
-El lector de adjuntos anterior permanece integrado y aprobado por separado.
+`../general.mjs` integra el lector, las tools locales y los comandos del addon
+sin copiar fixtures al proyecto. El modo `composed` preserva la delegación de
+los demás coordinadores. El taller original y sus resultados se documentan
+abajo como evidencia histórica, no como instrucciones de uso actual.
 
 - Primary `documenter` y seis especialistas: `artifact-planner`, `artifact-renderer`,
   `content-editor`, `data-viz`, `diagram-designer`, `visual-qa`.
@@ -61,13 +37,11 @@ El lector de adjuntos anterior permanece integrado y aprobado por separado.
 - PDF, PPTX y DOCX mediante el Artifact Studio instalado; gráficos, D2,
   ServiceFlowSpec y NarratedSequenceSpec; checks, receipts y previews.
 - Canvas Excalidraw 2.0.0 local editable, export/import, snapshots, PNG/SVG.
-- Composición total del piloto: **22 agentes, 33 skills y 18 comandos de addons**;
-  cinco MCP previos y Plan/Build ocultos preservados.
-
-No es paridad de todo el addon V1: publicación Confluence/Gamma no está habilitada,
-ni tampoco el workflow legacy QMD/Quarto/ODT como ejecutor de Documenter. Se conservan
-sus recursos/scripts para el operador, sin abrir un shell indirecto en este rol.
-Las plantillas privadas necesitan acceso aprobado separado; no se copian al addon.
+- Nueve comandos en la composición general: los siete del flujo local y los
+  dos comandos CLI de publicación/diagramas descritos arriba. El lector de
+  adjuntos conserva su vía por broker.
+- Para guías/espacio y publicación Confluence, ver el
+  [contrato del owner](../confluence/README.md). No se habilita Gamma.
 
 ## Arquitectura y permisos
 
@@ -82,12 +56,11 @@ rol y sesión. `commands.mjs` construye argv sin shell; `runtime.mjs` ejecuta lo
 entrypoints confiables existentes con Node/tsx/tsconfig explícitos, sin corepack,
 npx, instalación ni paquetes del workspace como runtime.
 
-Documenter puede escribir fuentes sólo bajo `artifact-studio/` del proyecto.
-Artefactos finales y previews quedan en sus áreas canónicas; rutas sensibles,
-escapes y symlinks se rechazan. Puede leer recursos confiables `skills/` y
-`documents/` del perfil, no el resto de HOME. No tiene shell. Los especialistas
-no tienen edición general ni mutación de memoria durable; artifact-renderer puede
-renderizar mediante tools y visual-qa sólo preview/validate.
+Documenter conserva `edit:allow` dentro del proyecto y `shell:deny`; no hay un
+requisito general de trabajar sólo en `artifact-studio/`. Las tools de artefactos
+confinan sus rutas al proyecto y conservan sus destinos por defecto. Los
+especialistas mantienen límites propios: `artifact-renderer` renderiza mediante
+tools y `visual-qa` usa preview/validate.
 
 Sólo Documenter puede usar `subagent` nativo para esos seis targets, sin nested.
 Para continuar un hijo se exige mismo padre y agente. No se habilita delegación
@@ -122,7 +95,7 @@ instalado. No se reutiliza el binding Playwright: el Chromium de ese MCP funcion
 por automatización pero se colgó con `--dump-dom`; Chrome del sistema pasó el control
 equivalente. Es selección del adaptador, no cambio del renderer o del MCP.
 
-## Validación
+## Validación y evidencia del piloto
 
 Desde Documents:
 
@@ -130,13 +103,10 @@ Desde Documents:
 node --test v2/documenter/test/*.test.mjs
 ```
 
-Desde opencode-stack:
+Para comprobar el registro local, usá la entrada gestionada con el addon
+configurado; ver [Core](https://github.com/juanma91m/super-turing-opencode/blob/main/v2/install/README.md).
 
-
-Usá la entrada gestionada con el addon configurado; ver [Core](https://github.com/juanma91m/super-turing-opencode/blob/main/v2/install/README.md).
-
-
-Seis contratos del runtime y 86 tests de migración pasaron. La integración nativa
+En el piloto pasaron seis contratos del runtime y 86 tests de migración. La integración nativa
 pasó **48 casos**: renderers/conversores/browser/canvas reales, modelo y backends
 de negocio simulados. `debug config --standalone`, catálogos, reglas por actor y
 sesión, archivos confinados, native QA routing/followup y rechazo de sesión ajena.
@@ -158,22 +128,10 @@ modificar el renderer. Quedan diferencias editoriales conocidas (ver
 [VISUAL-FINDINGS.json](VISUAL-FINDINGS.json)); **no declarar aprobación editorial
 multiformato ni QA independiente real** por ese smoke o por esta inspección.
 
-## Aplicación inicial — referencia, ya realizada por el operador
+## Guion de verificación sintética del piloto
 
-Si quedó abierto el browser visible previo, cerrarlo desde su chat autorizado.
-Cerrar el cliente workshop V2; no V1 ni procesos ajenos. Luego:
-
-
-Usá la entrada gestionada con el addon configurado; ver [Core](https://github.com/juanma91m/super-turing-opencode/blob/main/v2/install/README.md).
-
-
-No ejecutar el segundo si el primero falla: compartir sólo el error, sin auth/logs.
-El apply valida baseline, crea backups `.pre-documenter.bak` y marker
-`.documenter-v2-enabled.json`; atomicidad por archivo, no transacción FS global.
-No renderiza automáticamente ni cambia producción. Reiniciar es obligatorio.
-Después usar **documents.mjs chat|verify**, no el launcher reader-only anterior.
-
-Seleccionar **documenter** y pedir:
+No requiere reinstalar el addon ni usar el launcher del workshop. Como
+referencia para una prueba autorizada, seleccionar **documenter** y pedir:
 
 ```text
 Probemos Documenter V2 sólo con datos sintéticos del piloto.
