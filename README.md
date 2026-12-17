@@ -8,6 +8,12 @@ se retiraron del código actual y no limitan fuentes propias. Actualizar no publ
 Gamma ni documentos reales; mantiene las confirmaciones y el QA independiente.
 Los instaladores shell siguientes son V1. Para V2 usar la coordinación de Core;
 Artifact Studio se instala desde su lockfile en la nueva generación de fuentes.
+La composición V2 para Linux x64 resuelve los enlaces locales `current` y
+`d2-current` del runtime gestionado y fija rutas físicas en comandos, skills y
+herramientas. Admite Quarto 1.10.18/1.11.9 y D2 0.7.1/0.9.0. Verifica hashes
+del launcher, `quarto.js`, Typst y D2 al componer, no del árbol entero ni de
+una descarga. Si un pin difiere se detiene sin instalar ni elegir otra versión.
+Mantener las versiones de retorno y recomponer para cambiar la selección.
 Las secciones de piloto de abajo conservan evidencia histórica, no el estado actual.
 
 Addon portable para OpenCode que convierte contenido bien redactado en

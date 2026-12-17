@@ -16,7 +16,8 @@ export function documentsContribution({ binding, toolDefinitions = definitions(b
     // Original CLI programs/resources remain the legacy workflow. Native profile
     // HOME is isolated, so prompts pass the SAME helpers their existing runtime
     // override flags rather than inventing source/header/template restrictions.
-    const quarto = path.join(binding.home, '.local/share/super-turing-opencode-documents/runtime/quarto-1.10.18/bin/quarto');
+    const { quarto } = binding;
+    assert(path.isAbsolute(quarto), 'Explicit managed Quarto required');
     const adaptLegacy = text => {
       let result = text.replaceAll('~/.config/opencode', ctx.config);
       for (const [name, flag, binary] of [['publish_document.py', '--quarto', quarto], ['render_diagram.py', '--d2', binding.d2], ['render_infographic.py', '--quarto', quarto]]) {
